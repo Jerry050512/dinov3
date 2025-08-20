@@ -9,6 +9,7 @@ from typing import Any, Callable, List, Optional, TypeVar
 
 import torch
 from torch.utils.data import Sampler
+from torchvision.datasets import ImageFolder
 
 from .datasets import ADE20K, CocoCaptions, ImageNet, ImageNet22k
 from .samplers import EpochSampler, InfiniteSampler, ShardedInfiniteSampler
@@ -68,6 +69,10 @@ def _parse_dataset_str(dataset_str: str):
         class_ = CocoCaptions
         if "split" in kwargs:
             kwargs["split"] = CocoCaptions.Split[kwargs["split"]]
+    elif name == "ImageFolder":
+        class_ = ImageFolder
+        if "root" not in kwargs:
+            raise ValueError("ImageFolder requires a root path")
     else:
         raise ValueError(f'Unsupported dataset "{name}"')
 
